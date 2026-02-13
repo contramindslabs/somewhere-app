@@ -2,13 +2,14 @@
 //  CurrentlyReadingCard.swift
 //  Somewhere
 //
-//  Integrated into page. Part of document, not a featured widget.
+//  Typeset content. Distinct through placement and spacing only.
 //
 
 import SwiftUI
 
 struct CurrentlyReadingCard: View {
     let reading: ReadingObject
+    var showIndicator: Bool = false
     let onTap: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -19,23 +20,32 @@ struct CurrentlyReadingCard: View {
 
     var body: some View {
         Button(action: onTap) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(reading.title)
-                    .font(SomewhereTypography.readingTitle)
-                    .foregroundStyle(colors.primaryText)
-                    .multilineTextAlignment(.leading)
+            HStack(alignment: .top, spacing: 0) {
+                if showIndicator {
+                    Rectangle()
+                        .fill(colors.accent)
+                        .frame(width: 2)
+                        .opacity(0.6)
+                }
 
-                Text(reading.typeAndAuthor)
-                    .font(SomewhereTypography.metadataQuiet)
-                    .foregroundStyle(colors.secondaryText)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(reading.title)
+                        .font(SomewhereTypography.readingTitle)
+                        .foregroundStyle(colors.primaryText)
+                        .multilineTextAlignment(.leading)
 
-                Text("\(reading.totalThinkingTimeMinutes) minutes · \(reading.sessionCount) sessions")
-                    .font(SomewhereTypography.metadataQuiet)
-                    .foregroundStyle(colors.secondaryText)
+                    Text(reading.typeAndAuthor)
+                        .font(SomewhereTypography.metadataQuieter)
+                        .foregroundStyle(colors.secondaryText.opacity(0.85))
+
+                    Text("\(reading.totalThinkingTimeMinutes) minutes · \(reading.sessionCount) sessions")
+                        .font(SomewhereTypography.metadataQuieter)
+                        .foregroundStyle(colors.secondaryText.opacity(0.85))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.leading, showIndicator ? 14 : 0)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, 28)
-            .padding(.horizontal, 20)
+            .padding(.vertical, 32)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(reading.title), \(reading.typeAndAuthor)")

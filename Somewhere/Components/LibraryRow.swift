@@ -2,7 +2,7 @@
 //  LibraryRow.swift
 //  Somewhere
 //
-//  Clean list row. No activity signals. Dates plain.
+//  Typeset row. Metadata secondary. Hierarchy from spacing.
 //
 
 import SwiftUI
@@ -17,6 +17,10 @@ struct LibraryRow: View {
         colorScheme == .dark ? .dark : .light
     }
 
+    private var metadataColor: Color {
+        colors.secondaryText.opacity(0.75)
+    }
+
     var body: some View {
         Button(action: onTap) {
             HStack(alignment: .top, spacing: 12) {
@@ -27,24 +31,23 @@ struct LibraryRow: View {
                         .multilineTextAlignment(.leading)
 
                     Text(reading.typeAndAuthor)
-                        .font(SomewhereTypography.metadataQuiet)
-                        .foregroundStyle(colors.secondaryText)
+                        .font(SomewhereTypography.metadataQuieter)
+                        .foregroundStyle(metadataColor)
                 }
 
                 Spacer(minLength: 12)
 
                 VStack(alignment: .trailing, spacing: 4) {
                     Text(reading.formattedTotalTime)
-                        .font(SomewhereTypography.metadataQuiet)
-                        .foregroundStyle(colors.secondaryText)
+                        .font(SomewhereTypography.metadataQuieter)
+                        .foregroundStyle(metadataColor)
 
                     Text(reading.formattedLastSession)
-                        .font(SomewhereTypography.metadataQuiet)
-                        .foregroundStyle(colors.secondaryText)
+                        .font(SomewhereTypography.metadataQuieter)
+                        .foregroundStyle(metadataColor)
                 }
             }
-            .padding(.vertical, 24)
-            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(reading.title), \(reading.typeAndAuthor), \(reading.formattedTotalTime)")

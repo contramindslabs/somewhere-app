@@ -2,7 +2,7 @@
 //  FloatingRecordButton.swift
 //  Somewhere
 //
-//  A threshold. Waits quietly. Soft Charcoal stroke, Paper White fill.
+//  Quiet threshold. Inevitable, not promotional.
 //
 
 import SwiftUI
@@ -14,8 +14,8 @@ struct FloatingRecordButton: View {
 
     private var strokeColor: Color {
         colorScheme == .dark
-            ? Color(hex: "3A3B3F").opacity(0.7)
-            : Color.Somewhere.softCharcoal.opacity(0.35)
+            ? Color(hex: "3A3B3F")
+            : Color.Somewhere.softCharcoal
     }
 
     private var fillColor: Color {
@@ -29,16 +29,15 @@ struct FloatingRecordButton: View {
     var body: some View {
         Button(action: onTap) {
             Image(systemName: "mic.fill")
-                .font(.system(size: 18, weight: .regular))
+                .font(.system(size: 17, weight: .regular))
                 .foregroundStyle(iconColor)
-                .frame(width: 50, height: 50)
+                .frame(width: 48, height: 48)
                 .background(fillColor)
                 .overlay(
                     Circle()
                         .stroke(strokeColor, lineWidth: 0.75)
                 )
                 .clipShape(Circle())
-                .shadow(color: .black.opacity(0.02), radius: 2, x: 0, y: 1)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Start voice session")

@@ -95,21 +95,22 @@ extension EnvironmentValues {
 }
 
 // MARK: - Typography
-// Print-like hierarchy. Regular + Medium sparingly. No bold headline look.
+// SF Pro Regular. Hierarchy from spacing, not weight.
 
 struct SomewhereTypography {
-    static let date = Font.system(size: 15, weight: .regular)
-    static let sectionTitle = Font.system(size: 13, weight: .regular)
+    static let date = Font.system(size: 13, weight: .regular)
     static let readingTitle = Font.system(size: 17, weight: .regular)
     static let metadata = Font.system(size: 15, weight: .regular)
-    static let secondaryMetadata = Font.system(size: 13, weight: .regular)
     static let metadataQuiet = Font.system(size: 12, weight: .regular)
+    static let metadataQuieter = Font.system(size: 11, weight: .regular)
 }
 
 // MARK: - Layout Constants
-// Calm, unhurried vertical rhythm.
+// Whitespace carries structure. Unhurried rhythm.
 
 struct SomewhereLayout {
-    static let dividerOpacity: Double = 0.6
-    static let sectionSpacing: CGFloat = 20
+    static let dividerOpacity: Double = 0.2
+    static let dateToContent: CGFloat = 40
+    static let activeToArchive: CGFloat = 56
+    static let rowSpacing: CGFloat = 32
 }

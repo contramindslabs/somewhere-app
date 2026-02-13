@@ -2,7 +2,7 @@
 //  PresenceSection.swift
 //  Somewhere
 //
-//  Top section: date and settings. No large logo.
+//  Date contextual, not headline. Settings present but quiet.
 //
 
 import SwiftUI
@@ -26,18 +26,18 @@ struct PresenceSection: View {
             Spacer(minLength: 0)
             Text(formattedDate)
                 .font(SomewhereTypography.date)
-                .foregroundStyle(colors.primaryText)
+                .foregroundStyle(colors.secondaryText)
             Spacer(minLength: 0)
             Button(action: onSettingsTap) {
                 Image(systemName: "gearshape")
-                    .font(.system(size: 20, weight: .regular))
-                    .foregroundStyle(colors.primaryText)
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundStyle(colors.secondaryText)
             }
             .frame(width: 44, height: 44)
             .accessibilityLabel("Settings")
         }
         .padding(.horizontal, 20)
-        .padding(.top, 12)
-        .padding(.bottom, 28)
+        .padding(.top, 16)
+        .padding(.bottom, 0)
     }
 }
