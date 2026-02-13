@@ -34,7 +34,7 @@ struct CurrentlyReadingCard: View {
                     .foregroundStyle(colors.secondaryText)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, 20)
+            .padding(.vertical, 28)
             .padding(.horizontal, 20)
         }
         .buttonStyle(.plain)

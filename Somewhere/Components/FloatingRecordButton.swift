@@ -14,8 +14,8 @@ struct FloatingRecordButton: View {
 
     private var strokeColor: Color {
         colorScheme == .dark
-            ? Color(hex: "3A3B3F")
-            : Color.Somewhere.softCharcoal.opacity(0.5)
+            ? Color(hex: "3A3B3F").opacity(0.7)
+            : Color.Somewhere.softCharcoal.opacity(0.35)
     }
 
     private var fillColor: Color {
@@ -29,16 +29,16 @@ struct FloatingRecordButton: View {
     var body: some View {
         Button(action: onTap) {
             Image(systemName: "mic.fill")
-                .font(.system(size: 20, weight: .regular))
+                .font(.system(size: 18, weight: .regular))
                 .foregroundStyle(iconColor)
-                .frame(width: 54, height: 54)
+                .frame(width: 50, height: 50)
                 .background(fillColor)
                 .overlay(
                     Circle()
                         .stroke(strokeColor, lineWidth: 0.75)
                 )
                 .clipShape(Circle())
-                .shadow(color: .black.opacity(0.03), radius: 4, x: 0, y: 1)
+                .shadow(color: .black.opacity(0.02), radius: 2, x: 0, y: 1)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Start voice session")

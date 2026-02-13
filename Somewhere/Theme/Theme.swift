@@ -95,13 +95,21 @@ extension EnvironmentValues {
 }
 
 // MARK: - Typography
-// Print-like hierarchy. No bold. No UI emphasis.
+// Print-like hierarchy. Regular + Medium sparingly. No bold headline look.
 
 struct SomewhereTypography {
-    static let date = Font.system(size: 17, weight: .regular)
+    static let date = Font.system(size: 15, weight: .regular)
     static let sectionTitle = Font.system(size: 13, weight: .regular)
     static let readingTitle = Font.system(size: 17, weight: .regular)
     static let metadata = Font.system(size: 15, weight: .regular)
     static let secondaryMetadata = Font.system(size: 13, weight: .regular)
     static let metadataQuiet = Font.system(size: 12, weight: .regular)
+}
+
+// MARK: - Layout Constants
+// Calm, unhurried vertical rhythm.
+
+struct SomewhereLayout {
+    static let dividerOpacity: Double = 0.6
+    static let sectionSpacing: CGFloat = 20
 }

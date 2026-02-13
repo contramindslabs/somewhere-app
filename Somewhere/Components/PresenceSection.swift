@@ -37,7 +37,7 @@ struct PresenceSection: View {
             .accessibilityLabel("Settings")
         }
         .padding(.horizontal, 20)
-        .padding(.top, 8)
-        .padding(.bottom, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 28)
     }
 }

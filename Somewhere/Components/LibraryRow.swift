@@ -43,7 +43,7 @@ struct LibraryRow: View {
                         .foregroundStyle(colors.secondaryText)
                 }
             }
-            .padding(.vertical, 18)
+            .padding(.vertical, 24)
             .padding(.horizontal, 20)
         }
         .buttonStyle(.plain)
