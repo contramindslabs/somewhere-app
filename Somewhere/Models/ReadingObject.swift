@@ -108,4 +108,16 @@ extension ReadingObject {
     ]
 
     static let currentlyReading: ReadingObject = samples[0]
+
+    static func create(title: String, author: String?) -> ReadingObject {
+        ReadingObject(
+            id: UUID(),
+            title: title.trimmingCharacters(in: .whitespacesAndNewlines),
+            type: .book,
+            author: author.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.flatMap { $0.isEmpty ? nil : $0 },
+            totalThinkingTimeMinutes: 0,
+            sessionCount: 0,
+            lastSessionDate: Date()
+        )
+    }
 }
